@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Sector Partnership Builder</title>
+    <style>
+      :root {
+        --bg-primary: #330000; /* Darker gradient base */
+        --bg-secondary: #500000; /* Foundational color */
+        --text-primary: #ffffff; /* White font */
+        --text-secondary: #e0e0e0; /* Lighter white for secondary text */
+        --accent-primary: #a0a0a0; /* Lighter accent for contrast on dark background */
+        --accent-secondary: #c0c0c0; /* Even lighter accent */
+        --success: #27ae60;
+        --border-light: #602020; /* Darker border for contrast */
+        --shadow: 0 2px 4px rgba(0,0,0,0.3); /* Darker shadow */
+        --shadow-hover: 0 4px 8px rgba(0,0,0,0.5); /* Darker shadow on hover */
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: linear-gradient(135deg, var(--bg-primary), #1a0000); /* Darker gradient background */
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      header {
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+        color: var(--text-primary); /* Ensure header text is white */
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+      .subtitle {
+        font-size: 1.125rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+      .instructions {
+        background: linear-gradient(135deg, rgba(80,0,0,0.2), rgba(64,0,0,0.2)); /* Adjusted for darker background */
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        color: var(--text-secondary); /* Ensure instruction text is readable */
+      }
+      .instructions h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        color: var(--accent-secondary);
+      }
+      .instructions ul {
+        list-style: none;
+        padding: 0;
+      }
+      .instructions li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+      .instructions li:before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent-primary);
+        font-weight: bold;
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--border-light);
+        overflow-x: auto;
+      }
+      .tab-button {
+        background: transparent;
+        border: none;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .tab-button:hover {
+        color: var(--text-primary);
+        background: rgba(255,255,255, 0.1); /* Lighter hover for dark background */
+      }
+      .tab-button.active {
+        color: var(--accent-primary);
+        border-bottom-color: var(--accent-primary);
+        background: rgba(255,255,255, 0.15); /* Lighter active for dark background */
+      }
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .scenario-card {
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        color: var(--text-primary); /* Ensure scenario card text is white */
+      }
+      .scenario-header {
+        margin-bottom: 2rem;
+      }
+      .scenario-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+      .scenario-description {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+      }
+      .task-section {
+        margin-bottom: 2rem;
+      }
+      .section-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--accent-primary);
+        margin-bottom: 1rem;
+      }
+      .task-item {
+        background: var(--bg-primary); /* Darker background for task items */
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+        color: var(--text-primary); /* Ensure task item text is white */
+      }
+      .task-item:hover {
+        box-shadow: var(--shadow-hover);
+        border-color: var(--border-light);
+      }
+      .task-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .task-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+      .expandable .task-icon {
+        background: rgba(255,255,255, 0.1); /* Lighter icon background for contrast */
+        color: var(--accent-primary);
+      }
+      .task-text {
+        flex-grow: 1;
+        font-weight: 500;
+      }
+      .task-details {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(255,255,255, 0.1); /* Lighter details background for contrast */
+        border-radius: 6px;
+        color: var(--text-secondary);
+        display: none;
+        border-left: 3px solid var(--accent-primary);
+      }
+      .task-item.expanded .task-details {
+        display: block;
+        animation: slideDown 0.2s ease;
+      }
+      @keyframes slideDown {
+        from { opacity: 0; max-height: 0; }
+        to { opacity: 1; max-height: 200px; }
+      }
+      .emoji {
+        font-size: 1.5rem;
+        margin-right: 0.5rem;
+      }
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+        header {
+          padding: 1.5rem;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        .tabs {
+          overflow-x: scroll;
+        }
+      }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1><span class="emoji">🤝</span>Partnership Builder</h1>
+        <p class="subtitle">Master cross-sector collaboration through interactive scenarios</p>
+    </header>
+    <div class="instructions">
+        <h3>How to Use This Tool</h3>
+        <ul>
+            <li><strong>Click the tabs</strong> to explore different partnership scenarios</li>
+            <li><strong>Click tension items</strong> (with ▶ icon) to reveal strategic approaches</li>
+        </ul>
+    </div>
+    <div class="tabs">
+        <button class="tab-button active" onclick="showTab('infrastructure')">
+            🏗️ Infrastructure
+        </button>
+        <button class="tab-button" onclick="showTab('emergency')">
+            🚨 Emergency Response
+        </button>
+        <button class="tab-button" onclick="showTab('community')">
+            🏘️ Community Coalition
+        </button>
+    </div>
+    <div id="infrastructure" class="tab-content active">
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <h2 class="scenario-title">Regional Resilience Infrastructure</h2>
+                <p class="scenario-description">
+                    Build sustainable infrastructure through collaboration between state, federal, private, and community partners.
+                </p>
+            </div>
+            <div class="task-section">
+                <div class="section-label">Key Tensions to Understand</div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Government Oversight vs. Private Efficiency</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Implement hybrid governance models with clear performance metrics that satisfy both public accountability requirements and private sector efficiency standards. Create dashboards that track both compliance and innovation metrics.
+                    </div>
+                </div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Long-term Planning vs. Quarterly Returns</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Structure partnerships with milestone-based incentives that align short-term private sector goals with long-term public infrastructure needs. Use phased contracts with clear exit strategies.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="emergency" class="tab-content">
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <h2 class="scenario-title">Public-Private Emergency Response</h2>
+                <p class="scenario-description">
+                    Enhance emergency response capabilities through partnerships with logistics, healthcare, and technology companies.
+                </p>
+            </div>
+            <div class="task-section">
+                <div class="section-label">Key Tensions to Understand</div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Public Transparency vs. Competitive Privacy</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Establish tiered information-sharing protocols that protect proprietary data while ensuring public oversight. Create secure data rooms for sensitive information with appropriate access controls.
+                    </div>
+                </div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Crisis Response vs. Business Continuity</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Develop mutual aid agreements that compensate private partners for surge capacity while protecting their core business operations. Include provisions for resource replenishment and cost recovery.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="community" class="tab-content">
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <h2 class="scenario-title">Community Resilience Coalition</h2>
+                <p class="scenario-description">
+                    Unite government agencies, non-profits, healthcare systems, and educational institutions for comprehensive community resilience.
+                </p>
+            </div>
+            <div class="task-section">
+                <div class="section-label">Key Tensions to Understand</div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Systematic Government Approach vs. Local Community Focus</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Use community advisory boards to shape large-scale planning while maintaining local relevance. Implement participatory budgeting for portions of the program to ensure community voice in resource allocation.
+                    </div>
+                </div>
+                <div class="task-item expandable" onclick="toggleItem(this)">
+                    <div class="task-header">
+                        <span class="task-icon">▶</span>
+                        <span class="task-text">Professional Expertise vs. Community Knowledge</span>
+                    </div>
+                    <div class="task-details">
+                        <strong>Strategy:</strong> Create co-design processes that value both technical expertise and lived experience. Establish community liaison positions to bridge professional and local knowledge systems.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function showTab(tabName) {
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function toggleItem(element) {
+        const icon = element.querySelector('.task-icon');
+        if (element.classList.contains('expandable')) {
+            element.classList.toggle('expanded');
+            icon.textContent = element.classList.contains('expanded') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>
